@@ -51,13 +51,10 @@ if (!$("base").value) $("reglages").open = true;
 const adresse = () => $("base").value.trim().replace(/\/+$/, "") + "/live/" + $("cle").value.trim() + ".json";
 const argent = c => (c / 100).toFixed(2).replace(".", ",") + " $";
 
+const temps = ms => Math.floor(ms / 60000) + ":" + String(Math.floor(ms / 1000) % 60).padStart(2, "0");
+
 function afficher() {
-  let attente = "--";
-  if (s.t) {
-    const sec = Math.floor(((s.fin || Date.now()) - s.t) / 1000);
-    attente = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-  }
-  $("vue").textContent = `Commande : ${argent(s.m)}\nAttente : ${attente}\nLivraisons : ${s.n}\nTotal : ${argent(s.total)}`;
+  $("vue").textContent = `Commande : ${argent(s.m)}\n${(s.t && !s.fin ? "Attente : " + temps(Date.now() - s.t) : "Durée : " + (s.d ? temps(Date.now() - s.d) : "--"))}\nLivraisons : ${s.n}\nTotal : ${argent(s.total)}`;
 }
 
 async function envoyer() {
@@ -86,7 +83,7 @@ function action(id, f) {
 action("nouvelle", () => {
   const v = Math.round(parseFloat($("montant").value.replace(",", ".")) * 100);
   if (!(v > 0)) { $("etat").textContent = "Entrez un montant d’abord."; return false; }
-  Object.assign(s, { m: v, t: 0, fin: 0 });
+  Object.assign(s, { m: v, d: Date.now(), t: 0, fin: 0 });
   $("montant").value = "";
 });
 action("attends", () => { s.t = Date.now(); s.fin = 0; });
@@ -94,7 +91,7 @@ action("recup", () => { if (!s.t || s.fin) return false; s.fin = Date.now(); });
 action("livree", () => {
   if (!s.m) { $("etat").textContent = "Aucune commande en cours."; return false; }
   s.n++; s.total += s.m;
-  Object.assign(s, { m: 0, t: 0, fin: 0 });
+  Object.assign(s, { m: 0, d: 0, t: 0, fin: 0 });
 });
 action("zero", () => {
   if (!confirm("Remettre les totaux à zéro ?")) return false;

@@ -6,7 +6,7 @@
 <title>Widget livraisons</title>
 <style>
 html,body{margin:0;background:transparent}
-#boite{display:inline-block;font:bold 32px sans-serif;color:#fff;background:rgba(0,0,0,.65);padding:12px;white-space:pre-line}
+#boite{display:inline-block;font:600 28px/1.5 sans-serif;color:#fff;background:rgba(0,0,0,.65);padding:14px 20px;border-radius:14px;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -23,14 +23,10 @@ function charger() {
     .then(function (d) { s = d; })
     .catch(function (e) { if (!s) boite.textContent = "Erreur : " + e.message; });
 }
+function temps(ms) { return Math.floor(ms / 60000) + ":" + String(Math.floor(ms / 1000) % 60).padStart(2, "0"); }
 function afficher() {
   if (!s) return;
-  var a = "--";
-  if (s.t) {
-    var x = Math.max(0, Math.floor(((s.fin || Date.now()) - s.t) / 1000));
-    a = Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0");
-  }
-  boite.textContent = "Commande : " + argent(s.m) + "\nAttente : " + a + "\nLivraisons : " + s.n + "\nTotal : " + argent(s.total);
+  boite.textContent = "Commande : " + argent(s.m) + "\n" + (s.t && !s.fin ? "Attente : " + temps(Date.now() - s.t) : "Durée : " + (s.d ? temps(Date.now() - s.d) : "--")) + "\nLivraisons : " + s.n + "\nTotal : " + argent(s.total);
 }
 charger();
 setInterval(charger, 2000);
