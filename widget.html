@@ -7,7 +7,10 @@
 <style>
 html,body{margin:0;background:transparent}
 #boite{display:inline-block;font:600 28px/1.5 sans-serif;color:#fff;background:rgba(0,0,0,.65);padding:14px 20px;border-radius:14px;white-space:pre-line}
-#cache{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#14213d;color:#fff;font:700 8vw sans-serif;text-align:center}
+#cache{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4vmin;padding:6vmin;background:#101c2c;color:#fff;font-family:system-ui,sans-serif;text-align:center}
+#cache h1{margin:0;font-size:8vmin;line-height:1.2;max-width:15em;font-weight:700}
+#cache i{width:16vmin;height:.8vmin;border-radius:1vmin;background:#3ddc97}
+#cache p{margin:0;font-size:4.5vmin;color:#b8c4d6}
 </style>
 </head>
 <body>
@@ -22,7 +25,7 @@ if (modeCache) {
   boite.style.display = "none";
   cache = document.createElement("div");
   cache.id = "cache";
-  cache.textContent = "De retour bientôt";
+  cache.innerHTML = "<h1>Je remets la commande au client</h1><i></i><p>De retour dans un instant</p>";
   document.body.appendChild(cache);
 }
 function argent(c) { return (c / 100).toFixed(2).replace(".", ",") + " $"; }
