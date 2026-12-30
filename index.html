@@ -93,11 +93,11 @@ action("recup", () => { if (!s.t || s.fin) return false; s.fin = Date.now(); });
 action("livree", () => {
   if (!s.m) { $("etat").textContent = "Aucune commande en cours."; return false; }
   s.n++; s.total += s.m;
-  Object.assign(s, { m: 0, d: 0, t: 0, fin: 0 });
+  Object.assign(s, { m: 0, d: 0, t: 0, fin: 0, w: Date.now() });
 });
 action("zero", () => {
   if (!confirm("Remettre les totaux à zéro ?")) return false;
-  s = { m: 0, t: 0, fin: 0, n: 0, total: 0 };
+  s = { m: 0, t: 0, fin: 0, n: 0, total: 0, w: Date.now() };
 });
 $("annuler").onclick = () => { if (avant) { s = { ...avant, p: s.p }; avant = null; envoyer(); } };
 
