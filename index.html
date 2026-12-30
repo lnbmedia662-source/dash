@@ -24,6 +24,7 @@ textarea{height:100px;font:12px monospace}
 <div class="g"><input id="montant" inputmode="decimal" placeholder="Montant $" aria-label="Montant de la commande"><button class="go" id="nouvelle">Nouvelle commande</button></div>
 <div class="g"><button id="attends">J’attends</button><button id="recup">Récupérée</button></div>
 <div class="g"><button class="go" id="livree">Livrée</button><button id="cacher">Cacher la caméra</button></div>
+<div class="g"><button id="fin" style="grid-column:1/-1;min-height:44px">Écran de fin</button></div>
 <div class="g p"><button id="annuler">Annuler</button><button id="zero">Nouveau quart</button></div>
 
 <details id="reglages">
@@ -54,6 +55,7 @@ const argent = c => (c / 100).toFixed(2).replace(".", ",") + " $";
 const temps = ms => Math.floor(ms / 60000) + ":" + String(Math.floor(ms / 1000) % 60).padStart(2, "0");
 
 function afficher() {
+  $("fin").textContent = s.e ? "Enlever l’écran de fin" : "Écran de fin";
   $("cacher").textContent = s.p ? "Montrer la caméra" : "Cacher la caméra";
   $("vue").textContent = `Commande : ${argent(s.m)}\n${(s.t && !s.fin ? "Attente : " + temps(Date.now() - s.t) : "Durée : " + (s.d ? temps(Date.now() - s.d) : "--"))}\nLivraisons : ${s.n}\nTotal : ${argent(s.total)}`;
 }
@@ -99,9 +101,11 @@ action("zero", () => {
   if (!confirm("Remettre les totaux à zéro ?")) return false;
   s = { m: 0, t: 0, fin: 0, n: 0, total: 0, w: Date.now() };
 });
-$("annuler").onclick = () => { if (avant) { s = { ...avant, p: s.p }; avant = null; envoyer(); } };
+$("annuler").onclick = () => { if (avant) { s = { ...avant, p: s.p, e: s.e }; avant = null; envoyer(); } };
 
 $("cacher").onclick = () => { s.p = !s.p; envoyer(); };
+
+$("fin").onclick = () => { s.e = !s.e; envoyer(); };
 
 $("base").onchange = () => { ecrire("base", $("base").value); envoyer(); };
 $("cle").onchange = () => ecrire("cle", $("cle").value);
