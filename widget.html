@@ -20,7 +20,6 @@ radial-gradient(circle at 15% 20%,#6d737d 0,transparent 32%),radial-gradient(cir
 radial-gradient(circle at 78% 72%,#59616d 0,transparent 36%),radial-gradient(circle at 20% 80%,#8a1c22 0,transparent 33%),
 radial-gradient(circle at 50% 45%,#3b3f47 0,transparent 55%),#15171c}
 #cache h1,#cache p{text-shadow:0 2px 10px #000}
-#cache img{border-radius:50%}
 </style>
 </head>
 <body>
@@ -35,7 +34,7 @@ if (modeCache) {
   boite.style.display = "none";
   cache = document.createElement("div");
   cache.id = "cache";
-  cache.innerHTML = "<img src='logo.png' alt='Dash Rydz'><h1>Je remets la commande au client</h1><i></i><p>De retour dans un instant</p>";
+  cache.innerHTML = "<img src='logo.png?v=2' alt='Dash Rydz'><h1>Je remets la commande au client</h1><i></i><p>De retour dans un instant</p>";
   document.body.appendChild(cache);
 }
 function argent(c) { return (c / 100).toFixed(2).replace(".", ",") + " $"; }
