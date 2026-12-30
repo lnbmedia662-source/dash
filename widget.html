@@ -13,6 +13,8 @@ html,body{margin:0;background:transparent}
 #cache h1{margin:0;font-size:6.5vmin;line-height:1.2;max-width:17em;font-weight:800;font-style:italic}
 #cache i{width:44vmin;height:1vmin;background:#e1121a;transform:skewX(-35deg)}
 #cache p{margin:0;font-size:4vmin;color:#ff3b41}
+.carte{display:inline-flex;align-items:center;gap:18px;margin:8px;padding:12px 22px;background:rgba(0,0,0,.85);border:3px solid #fff;border-radius:18px;box-shadow:0 0 0 5px #e1121a;font:italic 800 28px system-ui,sans-serif;color:#fff;white-space:nowrap}
+.carte b{color:#ff2a31}
 </style>
 </head>
 <body>
@@ -39,8 +41,27 @@ function charger() {
     .catch(function (e) { if (cache) cache.style.display = "flex"; if (!s) boite.textContent = "Erreur : " + e.message; });
 }
 function temps(ms) { return Math.floor(ms / 60000) + ":" + String(Math.floor(ms / 1000) % 60).padStart(2, "0"); }
+var mode = new URLSearchParams(location.search).get("mode");
+if (mode === "commande" || mode === "total") {
+  boite.className = "carte";
+  boite.removeAttribute("id");
+  if (mode === "commande") boite.className = "";
+}
 function afficher() {
   if (!s) return;
+  if (mode === "total") {
+    boite.className = "";
+    boite.innerHTML = "<svg viewBox='0 150 2172 390' style='display:block;width:100vw;max-height:100vh;font:italic 800 76px system-ui,sans-serif' text-anchor='middle'><image href='panel.png' width='2172' height='724'/><text x='1095' y='370' fill='#fff' style='white-space:pre'><tspan fill='#ff2a31'>✅ Commandes terminées</tspan>   📦 " + (Number(s.n) || 0) + "   💰 " + argent(s.total) + "</text></svg>";
+    return;
+  }
+  if (mode === "commande") {
+    var actif = Number(s.m) > 0, attend = actif && s.t && !s.fin;
+    var titre = actif ? "Commande #" + ((Number(s.n) || 0) + 1) : "Attente de commande";
+    var bas = actif ? "💵 " + argent(s.m) + "   " + (attend ? "⏳ Attente " + temps(Date.now() - s.t) : "⏱️ " + (s.d ? temps(Date.now() - s.d) : "--")) : "⏳ " + (s.w ? temps(Date.now() - s.w) : "--");
+    boite.className = "";
+    boite.innerHTML = "<svg viewBox='0 0 2172 724' style='display:block;width:100vw;max-height:100vh;font:italic 800 104px system-ui,sans-serif' text-anchor='middle'><image href='banner.png' width='2172' height='724'/><text x='1365' y='330' fill='#ff2a31'>" + titre + "</text><text x='1365' y='475' fill='#fff' style='white-space:pre'>" + bas + "</text></svg>";
+    return;
+  }
   boite.textContent = "Commande : " + argent(s.m) + "\n" + (s.t && !s.fin ? "Attente : " + temps(Date.now() - s.t) : "Durée : " + (s.d ? temps(Date.now() - s.d) : "--")) + "\nLivraisons : " + s.n + "\nTotal : " + argent(s.total);
 }
 charger();
